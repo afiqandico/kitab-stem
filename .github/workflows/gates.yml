@@ -34,7 +34,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             texlive-latex-base texlive-latex-recommended \
-            texlive-pictures texlive-latex-extra poppler-utils
+            texlive-pictures texlive-latex-extra \
+            texlive-fonts-recommended lmodern poppler-utils
       - name: Compile main.tex and run the gate's own negative tests
         run: make test
       - name: The build must leave the working tree clean
