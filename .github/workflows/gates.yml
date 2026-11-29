@@ -1,0 +1,45 @@
+name: book gates
+
+# Two jobs on purpose:
+#   gates — pure Python, no LaTeX, fails fast on a structural regression
+#   build — the real thing: pdflatex + makeindex via `make test`, which also
+#           runs the negative mutation tests that prove the gate can fail.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gates:
+    name: structure gate (make check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Chapter gate — counts, glossary, exercise↔key mapping
+        run: make check
+
+  build:
+    name: build + negative tests (make test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install TeX (packages used by main.tex)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended \
+            texlive-pictures texlive-latex-extra
+      - name: Compile main.tex and run the gate's own negative tests
+        run: make test
+      - name: The build must leave the working tree clean
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "working tree dirty after make test:"; git status --porcelain; exit 1
+          fi
+          echo "clean"
