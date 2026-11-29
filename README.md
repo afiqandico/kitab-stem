@@ -1,5 +1,7 @@
 # Why Machines Can Be Wrong / Kenapa Mesin Bisa Salah?
 
+[![book gates](https://github.com/afiqandico/kitab-stem/actions/workflows/gates.yml/badge.svg)](https://github.com/afiqandico/kitab-stem/actions/workflows/gates.yml)
+
 A tiered textbook — from linear algebra to *machine learning* security — in **two
 parallel editions**: Indonesian and English. Every chapter carries tiered reader
 paths (child, undergraduate, lecturer, researcher), worked examples whose numbers
