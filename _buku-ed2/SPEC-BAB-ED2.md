@@ -5,6 +5,10 @@
 > Statistika Terapan) disisipkan, penomoran bergeser: 1--15 tetap; 16--19 menjadi
 > 17--20; 20 menjadi 22; 21--30 menjadi 23--32. Judul bab di bawah tetap sah sebagai
 > isi; nomornya mengikuti peta itu. Spesifikasi dua bab baru ada di bagian akhir berkas.
+>
+> **Sumber lama `../_buku/chNN.tex` tidak ada di repo publik ini** (hanya di repo privat
+> sumber); rujukan itu tetap sah sebagai penunjuk asal-usul bab, bukan berkas yang bisa
+> dibuka dari sini.
 
 Baca `PANDUAN-BAB-ED2.md` lebih dulu (aturan mutlak **dan bagian "Empat lapisan
 pembaca"**). Berkas ini hanya memberi isi.
