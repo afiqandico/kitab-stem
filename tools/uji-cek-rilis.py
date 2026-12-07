@@ -55,7 +55,10 @@ def jalankan(direktori: Path) -> subprocess.CompletedProcess:
 
 
 def main() -> int:
-    with tempfile.TemporaryDirectory(dir=str(Path.home() / ".hermes/cache/scratch")) as tmp:
+    # Direktori sementara mengikuti TMPDIR lingkungan (default /tmp). JANGAN
+    # hardcode ke ~/.hermes/cache/scratch: jalur itu tidak ada di runner CI, dan
+    # gerbang yang hanya jalan di laptop penulisnya adalah gerbang yang rapuh.
+    with tempfile.TemporaryDirectory(prefix="uji-rilis-") as tmp:
         akar = Path(tmp)
         salin(akar)
         hasil: list[tuple[str, bool, str]] = []
