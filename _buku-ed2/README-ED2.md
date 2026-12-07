@@ -11,7 +11,9 @@ Hasil rakitan: `../Kitab-STEM-Kenapa-Mesin-Bisa-Salah.pdf` —
 (seluruh 162 istilah `\kamus` di bab + 55 istilah pendukung), 34 rujukan**,
 **0 error LaTeX, 0 overfull sama sekali**, 0 rujukan `??`, Daftar Gambar berisi **95 entri**
 (sama dengan jumlah `\begin{figure}`), dan 32/32 judul bab terverifikasi ada di PDF
-(sha256 `d66d9c2f30704c30df98d0e666acc2f14f8be00988fcb102cc966fca6de614e9`, rakitan 2026-11-07,
+(sha256 `d66d9c2f30704c30df98d0e666acc2f14f8be00988fcb102cc966fca6de614e9` — build draf lokal
+2026-11-07, **tidak dirilis**; artefak rilis 646 hlm adalah `../Kitab-STEM-Kenapa-Mesin-Bisa-Salah.pdf`,
+rakitan 2026-11-14,
 **reproduksibel**: dua rakitan berturut-turut menghasilkan sha identik).
 
 > **Audit lanjutan (4 titik lagi).** Petunjuk 5.9 keliru memakai $H_{2K}$ (memberi

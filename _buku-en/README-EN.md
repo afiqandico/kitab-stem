@@ -35,7 +35,9 @@ python3 tools/ambil-sumber.py --cek-> sumber segar: salinan cocok dengan edisi I
 
 The Indonesian edition was rebuilt for the answer-key audit: **643 pages, 3716202 bytes,
 sha256 `d66d9c2f30704c30df98d0e666acc2f14f8be00988fcb102cc966fca6de614e9`** (previous
-`bdb51a9f…`), two consecutive builds identical. The corrections carried into both editions are
+`bdb51a9f…`), two consecutive builds identical — a **local draft, not released**; the
+released Indonesian artifact is the 646-page `../Kitab-STEM-Kenapa-Mesin-Bisa-Salah.pdf`.
+The corrections carried into both editions are
 listed under *Corrections carried into both editions*.
 
 ## How a chapter is checked

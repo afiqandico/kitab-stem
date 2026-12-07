@@ -44,3 +44,18 @@ jobs:
             echo "working tree dirty after make test:"; git status --porcelain; exit 1
           fi
           echo "clean"
+
+  release:
+    name: release claims (make rilis)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pdfinfo (page/byte claims are checked against the real file)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: CHANGELOG + README claims vs the released PDFs
+        # gh CLI is preinstalled on ubuntu-latest; the job needs it to compare the
+        # GitHub Release assets with the PDFs in the repo root (no secret needed).
+        run: make rilis

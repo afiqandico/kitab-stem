@@ -2,9 +2,17 @@
 # make test  -> uji kerangka (gerbang mutu + kompilasi main.tex)
 # make check -> gerbang mutu 28 bab pada naskah asli
 # make pdf   -> rakit PDF ke akar repo (Kitab-STEM-Kenapa-Mesin-Bisa-Salah.pdf)
+# make rilis -> cek klaim CHANGELOG/README terhadap PDF yang benar-benar dirilis
 BUKU := _buku-ed2
+PY ?= python3
 
-.PHONY: test check status pdf clean
+.PHONY: test check status pdf clean rilis
 
 test check status pdf clean:
 	$(MAKE) -C $(BUKU) $@
+
+# Gate klaim rilis. Sengaja TIDAK memerlukan LaTeX: ia hanya membandingkan
+# sha256/halaman/byte PDF yang ada di repo dengan angka yang diklaim CHANGELOG dan
+# README, lalu (kalau `gh` tersedia) dengan aset GitHub Release v2.0.0.
+rilis:
+	$(PY) tools/cek_rilis.py
