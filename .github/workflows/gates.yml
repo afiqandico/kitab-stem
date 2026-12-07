@@ -64,3 +64,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: make rilis
+      - name: the gate's own negative controls (make rilis-uji)
+        # A gate that has never been proven able to fail is decoration. This runs the
+        # positive case plus four deliberately corrupted claims in a temp copy and goes
+        # red if any of them slips through.
+        run: make rilis-uji
