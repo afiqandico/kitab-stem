@@ -48,6 +48,8 @@ jobs:
   release:
     name: release claims (make rilis)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read   # only reading release assets; nothing is written
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -56,6 +58,9 @@ jobs:
       - name: Install pdfinfo (page/byte claims are checked against the real file)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
       - name: CHANGELOG + README claims vs the released PDFs
-        # gh CLI is preinstalled on ubuntu-latest; the job needs it to compare the
-        # GitHub Release assets with the PDFs in the repo root (no secret needed).
+        # gh is preinstalled on ubuntu-latest but refuses to run in Actions without
+        # GH_TOKEN — the first attempt at this job failed exactly there. The default
+        # token is enough: this job only reads the release's asset digests.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: make rilis
