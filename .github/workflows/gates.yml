@@ -8,6 +8,10 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  # Weekly so the gates are exercised even when nobody pushes: a silent runner-image
+  # or dependency change would otherwise stay invisible until the next commit.
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC (11:17 WITA), outside working hours
 
 jobs:
   gates:
